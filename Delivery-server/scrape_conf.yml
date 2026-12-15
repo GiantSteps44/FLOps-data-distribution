@@ -1,0 +1,87 @@
+global:
+  scrape_interval: 15s
+
+scrape_configs:
+  - job_name: "victoria-metrics"
+    static_configs:
+    - targets: ["localhost:8428"]
+      labels:
+        group: "VictoriaMetrics"
+
+  
+  # GRPC servers and clients
+  - job_name: 'grpc_client'
+    static_configs:
+      - targets: ['localhost:8020']
+        labels:
+          group: "gRPC-experiment-test"
+  
+  - job_name: 'grpc_servers'
+    static_configs:
+      - targets:
+          - '192.168.1.50:8021'
+          - '192.168.1.51:8021'
+          - '192.168.1.52:8021'
+          - '192.168.1.53:8021'
+          - '192.168.1.56:8021'
+          - '192.168.1.57:8021'
+          - '192.168.1.81:8021'
+          - '192.168.1.125:8021'
+        labels:
+          group: "gRPC-experiment-test"
+  
+  # RabbitMQ broker, AMQP producer and consumers 
+  - job_name: 'RabbitMQ'
+    static_configs:
+      - targets: ['localhost:15692']
+        labels:
+          group: "AMQP-experiment-test"
+
+  - job_name: 'AMQP-producer'
+    static_configs:
+      - targets: ['localhost:8030']
+        labels:
+          group: "AMQP-experiment-test"
+          
+  - job_name: 'AMQP-consumers'
+    static_configs:
+      - targets:
+          - '192.168.1.50:8031'
+          - '192.168.1.51:8031'
+          - '192.168.1.52:8031'
+          - '192.168.1.53:8031'
+          - '192.168.1.56:8031'
+          - '192.168.1.57:8031'
+          - '192.168.1.81:8031'
+          - '192.168.1.125:8031'
+        labels:
+          group: "AMQP-experiment-test"
+
+
+  # Node exporter (mainly for gRPC)
+  - job_name: 'Node-exporter'
+    static_configs:
+      - targets:
+          - 'localhost:9100'
+          - '192.168.1.50:9100'
+          - '192.168.1.51:9100'
+          - '192.168.1.52:9100'
+          - '192.168.1.53:9100'
+          - '192.168.1.56:9100'
+          - '192.168.1.57:9100'
+          - '192.168.1.81:9100'
+          - '192.168.1.125:9100'
+        labels:
+          group: "AMQP-experiment-test"
+
+# "AMQP-experiment-2-clients" done
+# "gRPC-experiment-2-clients" done
+
+# "AMQP-experiment-4-clients" done
+# "gRPC-experiment-4-clients" done
+
+# "AMQP-experiment-8-clients" done
+# "gRPC-experiment-8-clients" done
+
+# "AMQP-experiment-2-clients-8-batches"done
+# "gRPC-experiment-2-clients-8-batches" done

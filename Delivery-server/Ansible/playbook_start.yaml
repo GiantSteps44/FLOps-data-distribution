@@ -1,0 +1,23 @@
+name: Experimentation setup playbook
+hosts: myhosts
+gather_facts: false
+vars:
+local_project_path: "../.."
+remote_project_path: "/RPi-client/AMQP-consumers"
+run_script: "AMQP-consumer.py"
+tasks:
+name: Ensure remote project directory exists
+ansible.builtin.file:
+path: "{{ remote_project_path }}"
+state: directory
+mode: "0755"
+
+name: Run experiment script with Python
+ansible.builtin.command:
+cmd: "python3 {{ run_script }} AMQP-consumer.py"
+chdir: "{{ remote_project_path }}"
+register: run_result
+
+name: Show script output
+ansible.builtin.debug:
+var: run_result.stdout_lines

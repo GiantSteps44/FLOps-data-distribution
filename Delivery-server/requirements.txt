@@ -1,0 +1,8 @@
+numpy
+requests
+grpcio
+grpcio-tools
+pika
+prometheus-client
+pandas
+py-grpc-prometheus

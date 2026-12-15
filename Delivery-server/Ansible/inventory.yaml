@@ -1,0 +1,4 @@
+myhosts:
+  hosts:
+    my_hosts_01:
+      ansible_host: x.x.x.[x1:x2]

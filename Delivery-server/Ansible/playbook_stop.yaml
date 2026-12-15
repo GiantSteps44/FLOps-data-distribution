@@ -1,0 +1,14 @@
+name: Experimentation stopping playbook
+hosts: myhosts
+gather_facts: false
+vars:
+remote_project_path: "/RPi-client/AMQP-consumers" # "RPi-client/gRPC-server"
+tasks:
+name: Find and shutdown running python processes
+ansible.builtin.shell:
+cmd: "pkill -f Rpi-client/AMQP-consumers"
+register: run_result
+
+name: Show script output
+ansible.builtin.debug:
+var: run_result.stdout_lines

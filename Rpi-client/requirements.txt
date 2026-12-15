@@ -1,0 +1,5 @@
+numpy
+grpcio
+grpcio-tools
+pika
+prometheus-client

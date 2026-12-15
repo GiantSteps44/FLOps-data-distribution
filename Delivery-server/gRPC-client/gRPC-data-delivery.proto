@@ -1,0 +1,53 @@
+// Copyright 2015 gRPC authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//     http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+option java_multiple_files = true;
+option objc_class_prefix = "HLW";
+option java_package = "io.grpc.examples";
+package datadelivery;
+
+// The greeting service definition.
+service Greeter {
+  // Receives ML data payload from gRPC client
+  rpc sendData (DataBatch) returns (UploadAck) {}
+
+  //  Receives gRPC client Id and returns acknowledgment
+  rpc clientInitialization (Request) returns (ClientID) {}
+}
+
+
+
+// The request message containing the user's name.
+message Request {
+  string request = 1;
+}
+// The response message containing the greetings
+message Reply {
+  bytes data = 1;
+}
+message ClientID {
+  string client_id = 1;
+}
+
+message DataBatch {
+  bytes data = 1;
+}
+
+message UploadAck {
+  string status = 1;
+  string details = 2;
+}
+
